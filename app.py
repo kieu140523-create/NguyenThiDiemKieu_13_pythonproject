@@ -1,8 +1,9 @@
 import streamlit as st
 import pandas as pd
-mport streamlit as st
-import pandas as pd
+
+# 1. Hiển thị tiêu đề
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
+
 data = {
     "Họ tên": [
         "Nguyễn Thị Diễm Kiều",
@@ -22,24 +23,6 @@ data = {
 }
 
 df = pd.DataFrame(data)
-
-# 1. Hiển thị tiêu đề
-st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
-data = [
-    ("Nguyễn Văn An", 9.0, 8.0, 8.5),
-    (" Võ Khắc Bình", 8.5, 7.5, 9.0),
-    ("Lê thị Kim Chi", 7.5, 8.0, 8.0),
-    ("Nguyễn Mạnh Dũng", 9.5, 8.5, 9.0),
-    ("Trần Thị Thu Hà", 8.0, 7.0, 8.0),
-    ("Hồ thị Mỹ Lan", 7.0, 6.5, 7.5),
-    ("Trần Ngọc Minh", 8.5, 9.0, 8.5),
-    ("Võ Thành Nam", 7.5, 8.0, 7.0),
-    ("Trần Minh Phúc", 8.0, 7.5, 8.5),
-    ("Lê Thị Yến Trang", 9.0, 9.5, 9.0)
-]
-
-df = pd.DataFrame(data, columns=["Ho_ten", "Chuyen_can", "Giua_ky", "Cuoi_ky"])
-df
 
 # Tính điểm tổng kết
 df["Tổng kết"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)
@@ -98,6 +81,3 @@ st.bar_chart(du_lieu_bieu_do)
 # 9. Hiển thị họ tên và MSSV của người tạo ứng dụng ở cuối trang với kích thước chữ nhỏ
 st.divider()
 st.caption("Người thực hiện: Nguyễn Thị Diễm Kiều - MSSV: 082308013310")
-
-
-

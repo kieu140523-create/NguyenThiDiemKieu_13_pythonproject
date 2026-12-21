@@ -40,20 +40,6 @@ df["Tong_ket"] = (
     + 0.3 * df["Giua_ky"]
     + 0.5 * df["Cuoi_ky"]
 ).round(2)
-
-df
-#xếp loại
-def xep_loai(diem):
-    if diem >= 8.5:
-        return "Giỏi"
-    elif diem >= 7.0:
-        return "Khá"
-    elif diem >= 5.0:
-        return "Trung bình"
-    else:
-        return "Yếu"
-
-df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 df
 #thống kê
 diem_trung_binh = df["Tong_ket"].mean()

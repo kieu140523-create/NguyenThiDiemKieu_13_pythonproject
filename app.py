@@ -3,8 +3,6 @@ import pandas as pd
 
 # 1. Hiển thị tiêu đề
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
-
-# Dữ liệu 10 sinh viên với tên cột tiếng Việt rõ ràng
 data = [
     ("Nguyễn Văn An", 9.0, 8.0, 8.5),
     (" Võ Khắc Bình", 8.5, 7.5, 9.0),

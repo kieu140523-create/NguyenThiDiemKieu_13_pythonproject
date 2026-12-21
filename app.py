@@ -1,3 +1,23 @@
+import streamlit as st
+import pandas á pd
+st.title("Chương trình tính điểm tổng kết và xếp loại sinh viên")
+#tạo frame 
+import pandas as pd
+import matplotlib.pyplot as plt
+data = [
+    ("Nguyễn Văn An", 9.0, 8.0, 8.5),
+    (" Võ Khắc Bình", 8.5, 7.5, 9.0),
+    ("Lê thị Kim Chi", 7.5, 8.0, 8.0),
+    ("Nguyễn Mạnh Dũng", 9.5, 8.5, 9.0),
+    ("Trần Thị Thu Hà", 8.0, 7.0, 8.0),
+    ("Hồ thị Mỹ Lan", 7.0, 6.5, 7.5),
+    ("Trần Ngọc Minh", 8.5, 9.0, 8.5),
+    ("Võ Thành Nam", 7.5, 8.0, 7.0),
+    ("Trần Minh Phúc", 8.0, 7.5, 8.5),
+    ("Lê Thị Yến Trang", 9.0, 9.5, 9.0)
+]
+df = pd.DataFrame(data, columns=["Ho_ten", "Chuyen_can", "Giua_ky", "Cuoi_ky"])
+df
 df["Tong_ket"] = 0.2 * df["Chuyen_can"] + 0.3 * df["Giua_ky"] + 0.5 * df["Cuoi_ky"]
 def xep_loai_sv(diem):
     if diem >= 8.5:

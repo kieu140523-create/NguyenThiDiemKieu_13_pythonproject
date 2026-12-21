@@ -1,143 +1,87 @@
-
-# QUAN LY DIEM SINH VIEN - STREAMLIT
-
 import streamlit as st
 import pandas as pd
-import matplotlib.pyplot as plt
 
-# 1. CAU HINH TRANG WEB
-st.set_page_config(
-    page_title="Quan ly diem sinh vien",
-    page_icon="📚",
-    layout="wide"
-)
+# 1. Hiển thị tiêu đề
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
-# 2. TAO DU LIEU
-data = [
-    ("Nguyễn Văn An", 9.0, 8.0, 8.5),
-    (" Võ Khắc Bình", 8.5, 7.5, 9.0),
-    ("Lê thị Kim Chi", 7.5, 8.0, 8.0),
-    ("Nguyễn Mạnh Dũng", 9.5, 8.5, 9.0),
-    ("Trần Thị Thu Hà", 8.0, 7.0, 8.0),
-    ("Hồ thị Mỹ Lan", 7.0, 6.5, 7.5),
-    ("Trần Ngọc Minh", 8.5, 9.0, 8.5),
-    ("Võ Thành Nam", 7.5, 8.0, 7.0),
-    ("Trần Minh Phúc", 8.0, 7.5, 8.5),
-    ("Lê Thị Yến Trang", 9.0, 9.5, 9.0)
-]
+# Dữ liệu 10 sinh viên với tên cột tiếng Việt rõ ràng
+data = {
+    "Họ tên": [
+        "Nguyễn Thị Diễm Kiều",
+        "Trần Minh Khang",
+        "Lê Hoàng Bảo Trân",
+        "Phạm Quốc Anh",
+        "Võ Ngọc Ánh Dương",
+        "Đặng Thanh Tùng",
+        "Bùi Phương Thảo",
+        "Hoàng Gia Huy",
+        "Đỗ Thị Kim Ngân",
+        "Ngô Đức Mạnh"
+    ],
+    "Chuyên cần": [9.5, 8.0, 9.0, 7.0, 8.5, 6.0, 9.0, 7.5, 5.0, 8.0],
+    "Giữa kỳ":    [9.0, 7.5, 8.5, 6.5, 8.0, 5.0, 8.5, 6.0, 4.0, 7.0],
+    "Cuối kỳ":    [9.2, 7.0, 8.8, 5.5, 7.5, 4.5, 9.0, 6.5, 3.5, 7.5]
+}
 
 df = pd.DataFrame(data)
 
-# 3. TINH DIEM TONG KET
-df["Tong_ket"] = (
-    0.2 * df["Chuyen_can"]
-    + 0.3 * df["Giua_ky"]
-    + 0.5 * df["Cuoi_ky"]
-).round(2)
+# Tính điểm tổng kết
+df["Tổng kết"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)
 
-# 4. XEP LOAI SINH VIEN
-def xep_loai(diem):
+# Hàm xếp loại sinh viên
+def xep_loai_sv(diem):
     if diem >= 8.5:
-        return "Gioi"
-    elif diem >= 7:
-        return "Kha"
-    elif diem >= 5:
-        return "Trung binh"
+        return "Giỏi"
+    elif diem >= 7.0:
+        return "Khá"
+    elif diem >= 5.0:
+        return "Trung bình"
     else:
-        return "Yeu"
+        return "Yếu"
 
-df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
+df["Xếp loại"] = [xep_loai_sv(diem) for diem in df["Tổng kết"]]
 
-# 5. TIEU DE
-st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
-st.write("Ứng dụng quản lý và thống kê điểm sinh viên")
+# 2. Hiển thị bảng điểm của 10 sinh viên
+st.subheader("Bảng điểm của 10 sinh viên")
+st.dataframe(df, use_container_width=True)
 
+# 3, 4, 5. Thống kê: Điểm trung bình lớp, Cao nhất, Thấp nhất, Số sinh viên đạt (>= 5.0)
+st.subheader("Thống kê chung của lớp")
+
+diem_tb_lop = df["Tổng kết"].mean()
+sv_cao_nhat = df.loc[df["Tổng kết"].idxmax()]
+sv_thap_nhat = df.loc[df["Tổng kết"].idxmin()]
+so_sv_dat = (df["Tổng kết"] >= 5.0).sum()
+
+col1, col2 = st.columns(2)
+with col1:
+    st.metric("Điểm trung bình của lớp", f"{diem_tb_lop:.2f}")
+    st.metric("Số sinh viên đạt (Tổng kết ≥ 5.0)", f"{so_sv_dat} / {len(df)} sinh viên")
+with col2:
+    st.success(f"**Điểm cao nhất:** {sv_cao_nhat['Họ tên']} ({sv_cao_nhat['Tổng kết']} điểm)")
+    st.warning(f"**Điểm thấp nhất:** {sv_thap_nhat['Họ tên']} ({sv_thap_nhat['Tổng kết']} điểm)")
+
+# 6 & 7. Tạo danh sách xổ xuống (Selectbox) và hiển thị chi tiết điểm của sinh viên được chọn
+st.subheader("Tra cứu điểm từng sinh viên")
+sv_duoc_chon = st.selectbox("Chọn một sinh viên:", df["Họ tên"])
+
+thong_tin_sv = df[df["Họ tên"] == sv_duoc_chon].iloc[0]
+
+c1, c2, c3, c4, c5 = st.columns(5)
+c1.metric("Chuyên cần", thong_tin_sv["Chuyên cần"])
+c2.metric("Giữa kỳ", thong_tin_sv["Giữa kỳ"])
+c3.metric("Cuối kỳ", thong_tin_sv["Cuối kỳ"])
+c4.metric("Tổng kết", thong_tin_sv["Tổng kết"])
+c5.metric("Xếp loại", thong_tin_sv["Xếp loại"])
+
+# 8. Hiển thị biểu đồ cột điểm tổng kết của 10 sinh viên
+st.subheader("Biểu đồ cột điểm tổng kết của 10 sinh viên")
+du_lieu_bieu_do = df.set_index("Họ tên")["Tổng kết"]
+st.bar_chart(du_lieu_bieu_do)
+
+# 9. Hiển thị họ tên và MSSV của người tạo ứng dụng ở cuối trang với kích thước chữ nhỏ
 st.divider()
+st.caption("Người thực hiện: Nguyễn Thị Diễm Kiều - MSSV: 082308013310")
 
-# 6. HIEN THI BANG DIEM
-st.subheader("1. Bảng điểm sinh viên")
 
-bang_diem = df.rename(columns={
-    "Ho_ten": "Họ tên",
-    "Chuyen_can": "Chuyên cần",
-    "Giua_ky": "Giữa kỳ",
-    "Cuoi_ky": "Cuối kỳ",
-    "Tong_ket": "Tổng kết",
-    "Xep_loai": "Xếp loại"
-})
-
-st.dataframe(bang_diem, use_container_width=True)
-
-# 7. THONG KE
-st.subheader("2. Thống kê kết quả học tập")
-
-diem_tb = df["Tong_ket"].mean()
-sv_cao_nhat = df.loc[df["Tong_ket"].idxmax()]
-sv_thap_nhat = df.loc[df["Tong_ket"].idxmin()]
-so_sv_dat = (df["Tong_ket"] >= 5).sum()
-
-col1, col2, col3, col4 = st.columns(4)
-
-col1.metric("Điểm trung bình", round(diem_tb, 2))
-col2.metric("Điểm cao nhất", sv_cao_nhat["Tong_ket"])
-col3.metric("Điểm thấp nhất", sv_thap_nhat["Tong_ket"])
-col4.metric("Số sinh viên đạt", so_sv_dat)
-
-st.write(
-    "Sinh viên có điểm cao nhất:",
-    sv_cao_nhat["Ho_ten"]
-)
-
-st.write(
-    "Sinh viên có điểm thấp nhất:",
-    sv_thap_nhat["Ho_ten"]
-)
-
-st.divider()
-
-# 8. CHON SINH VIEN
-st.subheader("3. Tra cứu thông tin sinh viên")
-
-ten_sv = st.selectbox(
-    "Chọn sinh viên:",
-    df["Ho_ten"]
-)
-
-sv = df[df["Ho_ten"] == ten_sv].iloc[0]
-
-st.write("### Thông tin sinh viên:", ten_sv)
-
-col1, col2, col3 = st.columns(3)
-
-col1.metric("Điểm chuyên cần", sv["Chuyen_can"])
-col2.metric("Điểm giữa kỳ", sv["Giua_ky"])
-col3.metric("Điểm cuối kỳ", sv["Cuoi_ky"])
-
-col4, col5 = st.columns(2)
-
-col4.metric("Điểm tổng kết", sv["Tong_ket"])
-col5.metric("Xếp loại", sv["Xep_loai"])
-
-st.divider()
-
-# 9. VE BIEU DO
-st.subheader("4. Biểu đồ điểm tổng kết")
-
-fig, ax = plt.subplots(figsize=(10, 5))
-
-ax.barh(df["Ho_ten"], df["Tong_ket"])
-
-ax.set_title("DIEM TONG KET CUA 10 SINH VIEN")
-ax.set_xlabel("Diem tong ket")
-ax.set_ylabel("Ho ten sinh vien")
-ax.set_xlim(0, 10)
-ax.grid(axis="x", linestyle="--", alpha=0.5)
-
-st.pyplot(fig)
-
-# 10. THONG TIN NGUOI TAO
-st.divider()
-
-st.caption("Người thực hiện: Nguyễn Thị Diễm Kiều")
-st.caption("MSSV:082308013310")
 

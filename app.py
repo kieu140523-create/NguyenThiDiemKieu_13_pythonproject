@@ -5,25 +5,21 @@ import pandas as pd
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
 # Dữ liệu 10 sinh viên với tên cột tiếng Việt rõ ràng
-data = {
-    "Họ tên": [
-        "Nguyễn Thị Diễm Kiều",
-        "Trần Minh Khang",
-        "Lê Hoàng Bảo Trân",
-        "Phạm Quốc Anh",
-        "Võ Ngọc Ánh Dương",
-        "Đặng Thanh Tùng",
-        "Bùi Phương Thảo",
-        "Hoàng Gia Huy",
-        "Đỗ Thị Kim Ngân",
-        "Ngô Đức Mạnh"
-    ],
-    "Chuyên cần": [9.5, 8.0, 9.0, 7.0, 8.5, 6.0, 9.0, 7.5, 5.0, 8.0],
-    "Giữa kỳ":    [9.0, 7.5, 8.5, 6.5, 8.0, 5.0, 8.5, 6.0, 4.0, 7.0],
-    "Cuối kỳ":    [9.2, 7.0, 8.8, 5.5, 7.5, 4.5, 9.0, 6.5, 3.5, 7.5]
-}
+data = [
+    ("Nguyễn Văn An", 9.0, 8.0, 8.5),
+    (" Võ Khắc Bình", 8.5, 7.5, 9.0),
+    ("Lê thị Kim Chi", 7.5, 8.0, 8.0),
+    ("Nguyễn Mạnh Dũng", 9.5, 8.5, 9.0),
+    ("Trần Thị Thu Hà", 8.0, 7.0, 8.0),
+    ("Hồ thị Mỹ Lan", 7.0, 6.5, 7.5),
+    ("Trần Ngọc Minh", 8.5, 9.0, 8.5),
+    ("Võ Thành Nam", 7.5, 8.0, 7.0),
+    ("Trần Minh Phúc", 8.0, 7.5, 8.5),
+    ("Lê Thị Yến Trang", 9.0, 9.5, 9.0)
+]
 
-df = pd.DataFrame(data)
+df = pd.DataFrame(data, columns=["Ho_ten", "Chuyen_can", "Giua_ky", "Cuoi_ky"])
+df
 
 # Tính điểm tổng kết
 df["Tổng kết"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)

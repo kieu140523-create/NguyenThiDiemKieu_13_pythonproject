@@ -1,5 +1,27 @@
 import streamlit as st
 import pandas as pd
+mport streamlit as st
+import pandas as pd
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
+data = {
+    "Họ tên": [
+        "Nguyễn Thị Diễm Kiều",
+        "Trần Minh Khang",
+        "Lê Hoàng Bảo Trân",
+        "Phạm Quốc Anh",
+        "Võ Ngọc Ánh Dương",
+        "Đặng Thanh Tùng",
+        "Bùi Phương Thảo",
+        "Hoàng Gia Huy",
+        "Đỗ Thị Kim Ngân",
+        "Ngô Đức Mạnh"
+    ],
+    "Chuyên cần": [9.5, 8.0, 9.0, 7.0, 8.5, 6.0, 9.0, 7.5, 5.0, 8.0],
+    "Giữa kỳ":    [9.0, 7.5, 8.5, 6.5, 8.0, 5.0, 8.5, 6.0, 4.0, 7.0],
+    "Cuối kỳ":    [9.2, 7.0, 8.8, 5.5, 7.5, 4.5, 9.0, 6.5, 3.5, 7.5]
+}
+
+df = pd.DataFrame(data)
 
 # 1. Hiển thị tiêu đề
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")

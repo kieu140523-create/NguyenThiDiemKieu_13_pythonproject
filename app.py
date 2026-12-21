@@ -1,5 +1,5 @@
 import streamlit as st
-import pandas á pd
+import pandas as pd
 st.title("Chương trình tính điểm tổng kết và xếp loại sinh viên")
 #tạo frame 
 import pandas as pd

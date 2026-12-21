@@ -14,4 +14,4 @@ for diem in df["Tong_ket"]:
 df["Xep_loai"] = danh_sach_xep_loai
 print("BẢNG ĐIỂM SAU KHI TÍNH TỔNG KẾT VÀ XẾP LOẠI:")
 print(df)
-st.caption("Người thực hiện: Truong Thi Cam Tien - MSSV: 082308007362")
+st.caption("Người thực hiện: Nguyễn Thị Diễm Kiều - MSSV: 082308013310")
